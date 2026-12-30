@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adhan Sri Lanka</title>
+<title>Lanka Salath</title>
 <meta name="claude:search" content="Prayer times and adhan player for Sri Lankan towns. Shows a live Sri Lanka clock and a countdown beside a 3D striped mosque that can be spun, with the prayer times on stones around it. Plays a muezzin's adhan or the visitor's own recording at each prayer time, and has a monthly timetable, Hijri date and Qibla direction. Also called an azan clock, salah times or namaz times page.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ button{cursor:pointer}button.go{background:var(--red);border-color:var(--red);co
 @media(max-width:640px){.first{grid-template-columns:minmax(0,1fr);gap:0}.next{padding-block:24px 8px!important}}
 </style>
 <header id="hero" data-sky="night"><div class="in">
-  <div class="top"><h1>Adhan Sri Lanka</h1><select id="city" aria-label="Your town"></select></div>
+  <div class="top"><h1>Lanka Salath</h1><select id="city" aria-label="Your town"></select></div>
   <div class="first">
     <div class="next">
       <p class="now"><span>Sri Lanka time</span><time id="clock"></time></p>
@@ -172,6 +172,8 @@ footer{padding:24px max(5vw,16px);background:#4c1518;color:#fff}
   <div class="adj" id="adj"></div>
   <button id="reset">Set all minutes to 0</button>
 </div></section>
+<section class="band" style="background:var(--tint)"><div class="in"><h2>Prayer times for all of Sri Lanka</h2>
+<p style="margin-top:12px">Lanka Salath shows Fajr, Dhuhr, Asr, Maghrib and Isha times every day, and plays the adhan (azan) when each prayer starts. It is free. Choose your town at the top of the page: Akkaraipattu, Ampara, Anuradhapura, Badulla, Batticaloa, Beruwala, Colombo, Galle, Hambantota, Jaffna, Kalmunai, Kalutara, Kandy, Kattankudy, Kegalle, Kurunegala, Mannar, Matale, Matara, Negombo, Nuwara Eliya, Polonnaruwa, Puttalam, Ratnapura, Trincomalee or Vavuniya.</p></div></section>
 <footer><div class="in">Made by DeepNode Robotics. Always follow your local mosque if the times differ.</div></footer>
 
 <script>
@@ -216,7 +218,7 @@ const say=t=>{$('state').textContent=t};
 function status(){
   $('arm').textContent=playing?'Stop':armed?'Turn off adhan':'Turn on adhan';$('play').textContent=playing?'Stop':'Play now';
   say(playing?playing+' is playing now.':(note?note+' ':'')+(armed?'Adhan is on. Keep this page open; you can lock the phone.':'Adhan is off. Press the button once, or no sound will play.'));
-  if('mediaSession'in navigator&&self.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:playing||'Adhan is ready',artist:'Adhan Sri Lanka, '+S.city})}
+  if('mediaSession'in navigator&&self.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:playing||'Adhan is ready',artist:'Lanka Salath, '+S.city})}
 function idle(){playing=null;if(armed){A.loop=true;A.volume=1;A.src=hum;A.play().catch(()=>{armed=false;note='The browser stopped the sound.';status()})}else A.pause();status()}
 function sound(label,key,only){const u=(key==='fajr'&&files.fajr)||files[V.some(v=>v[0]===key)&&key!=='main'&&key!=='fajr'?key:only?'main':voice()]||bell;playing=label;A.loop=false;A.volume=S.vol/100;A.src=u;
   A.play().catch(()=>{if(playing!==label)return;note='The sound could not play. Press the button, or add an MP3 file.';playing=null;idle()});status()}
